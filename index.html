@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mini Resto App</title>
+
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-gradient-to-b from-blue-100 to-purple-200 min-h-screen font-sans">
+    <div id="app" class="container mx-auto p-4">
+        <h1 class="text-2xl font-bold text-center mb-6">🧁 Mini Resto App</h1>
+
+        <!-- Form Tambah Menu -->
+        <div class="bg-white p-4 rounded shadow mb-6">
+            <h2 class="text-lg font-semibold mb-2">Tambah Menu Makanan</h2>
+            <form id="formMenu" class="grid gap-3">
+                <input type="text" id="nama" placeholder="Nama Makanan" class="border p-2 rounded w-full" required>
+                <input type="number" id="harga" placeholder="Harga (Rp)" class="border p-2 rounded w-full" required>
+                <textarea id="deskripsi" placeholder="Deskripsi Makanan" class="border p-2 rounded w-full"></textarea>
+                <input type="text" id="foto" placeholder="URL Foto (opsional)" class="border p-2 rounded w-full">
+                <button type="submit" class="bg-blue-700 text-white rounded p-2 hover:bg-blue-700">
+                    Tambah Menu
+                </button>
+            </form>
+        </div>
+
+        <!-- Daftar Menu -->
+        <div>
+            <h2 class="text-lg font-semibold mb-2">Daftar Menu</h2>
+            <div id="menuList" class="grid md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Pesanan -->
+        <div class="mt-8 bg-white p-4 rounded shadow">
+            <h2 class="text-lg font-semibold mb-2">🛒 Daftar Pesanan</h2>
+            <ul id="orderList" class="divide-y divide-gray-200"></ul>
+            <p id="totalHarga" class="font-bold mt-3 text-right"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
